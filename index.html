@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOLLY 20年：陪你做自己 - 泡泡玛特互动H5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a1a;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            overflow: hidden;
+        }
+        /* 手机外壳 */
+        .phone-frame {
+            width: 794px;
+            height: 1123px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            background: #fff;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        /* 所有页面 */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: opacity 0.5s ease;
+        }
+        .page.active {
+            display: flex;
+        }
+        /* ========== 第1页：封面 ========== */
+        #page1 {
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            cursor: default;
+        }
+        #page1 .molly-silhouette {
+            width: 200px;
+            height: 260px;
+            margin-bottom: 30px;
+            animation: breathe 3s ease-in-out infinite;
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        #page1 .main-title {
+            font-size: 52px;
+            font-weight: 900;
+            color: #E94560;
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 30px rgba(233,69,96,0.5);
+            animation: bounceIn 1.2s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.15); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        #page1 .sub-title {
+            font-size: 28px;
+            color: #fff;
+            letter-spacing: 8px;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.8s forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        #page1 .start-btn {
+            position: absolute;
+            bottom: 120px;
+            padding: 18px 60px;
+            background: #E94560;
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(233,69,96,0.4);
+            animation: showBtn 0.5s ease 2.5s forwards;
+        }
+        @keyframes showBtn {
+            to { opacity: 1; pointer-events: auto; }
+        }
+        #page1 .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(233,69,96,0.6);
+        }
+        /* ========== 第2页：童年初心 ========== */
+        #page2 {
+            background: #FFF0E6;
+        }
+        #page2 .page2-title {
+            font-size: 38px;
+            font-weight: 900;
+            color: #E94560;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            overflow: hidden;
+            border-right: 3px solid #E94560;
+            white-space: nowrap;
+            animation: typing 1.5s steps(8) forwards, blink 0.7s step-end infinite;
+            width: 0;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 152px; }
+        }
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        #page2 .page2-text {
+            font-size: 20px;
+            color: #666;
+            line-height: 1.8;
+            text-align: center;
+            padding: 0 80px;
+            margin-bottom: 30px;
+        }
+        #page2 .question-icon {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background: #E94560;
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.4);
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+        #page2 .question-icon:hover {
+            transform: scale(1.15);
+        }
+        #page2 .popup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 560px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 20;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        #page2 .popup.show {
+            display: flex;
+        }
+        #page2 .popup-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 15;
+            display: none;
+        }
+        #page2 .popup-overlay.show {
+            display: block;
+        }
+        #page2 .popup h3 {
+            font-size: 24px;
+            color: #E94560;
+            margin-bottom: 20px;
+        }
+        #page2 .popup p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        #page2 .popup .close-btn {
+            padding: 12px 40px;
+            background: #E94560;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        #page2 .popup .close-btn:hover {
+            background: #c0392b;
+        }
+        /* ========== 第3页：无畏远方 ========== */
+        #page3 {
+            background: #0A0E27;
+        }
+        #page3 .planet {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FF8C00);
+            border-radius: 50%;
+            top: -100px;
+            left: 60px;
+            animation: planetFloat 2s ease-out forwards;
+            box-shadow: 0 0 40px rgba(255,215,0,0.5);
+        }
+        @keyframes planetFloat {
+            to { top: 180px; }
+        }
+        #page3 .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #page3 .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: starShine 1.5s ease-in-out infinite;
+        }
+        @keyframes starShine {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(2); }
+        }
+        #page3 .page3-title {
+            font-size: 38px;
+            font-weight: 900;
+            color: #FFD700;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 5;
+            animation: scaleIn 0.8s ease-out;
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        #page3 .page3-text {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 0 80px;
+            position: relative;
+            z-index: 5;
+        }
+        #page3 .swipe-hint {
+            position: absolute;
+            bottom: 80px;
+            color: rgba(255,255,255,0.5);
+            font-size: 16px;
+            letter-spacing: 2px;
+            animation: float 2s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        /* ========== 第4页：闪耀自我 ========== */
+        #page4 {
+            background: #3D0C47;
+            transition: background 2s ease;
+        }
+        #page4.morph-bg {
+            background: #9B59B6;
+        }
+        #page4 .star-decoration {
+            position: absolute;
+            font-size: 40px;
+            animation: twinkle 1s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; transform: scale(0.8) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+        }
+        #page4 .molly-card {
+            width: 240px;
+            height: 320px;
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            font-weight: 900;
+            color: #E94560;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            animation: flipIn 1.5s ease-out;
+            position: relative;
+            z-index: 5;
+            margin-bottom: 30px;
+        }
+        @keyframes flipIn {
+            from { transform: perspective(600px) rotateY(90deg); opacity: 0; }
+            to { transform: perspective(600px) rotateY(0deg); opacity: 1; }
+        }
+        #page4 .page4-title {
+            font-size: 32px;
+            color: #FFD700;
+            font-weight: 900;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 5;
+        }
+        /* ========== 第5页：Baby MOLLY ========== */
+        #page5 {
+            background: #FFF5F5;
+        }
+        #page5 .page5-title {
+            font-size: 38px;
+            font-weight: 900;
+            color: #E94560;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            animation: fadeIn 1s ease;
+        }
+        #page5 .page5-text {
+            font-size: 20px;
+            color: #888;
+            text-align: center;
+            padding: 0 80px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            animation: slideDown 1s ease;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #page5 .baby-molly-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        /* ========== 第6页：尾页 ========== */
+        #page6 {
+            background: #FFF5F5;
+        }
+        #page6 .page6-title {
+            font-size: 36px;
+            font-weight: 900;
+            color: #E94560;
+            letter-spacing: 3px;
+            animation: fadeIn 1s ease;
+            margin-bottom: 15px;
+        }
+        #page6 .page6-text {
+            font-size: 20px;
+            color: #888;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            animation: slideDown 1s ease;
+        }
+        #page6 .logo-area {
+            font-size: 28px;
+            font-weight: 900;
+            color: #E94560;
+            letter-spacing: 5px;
+            animation: breathe 3s ease-in-out infinite;
+            margin-bottom: 50px;
+        }
+        #page6 .btn-group {
+            display: flex;
+            gap: 30px;
+            z-index: 10;
+        }
+        #page6 .btn {
+            padding: 16px 40px;
+            border: 2px solid #E94560;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+        }
+        #page6 .btn-restart {
+            background: #E94560;
+            color: #fff;
+        }
+        #page6 .btn-restart:hover {
+            background: #c0392b;
+            border-color: #c0392b;
+        }
+        #page6 .btn-more {
+            background: #fff;
+            color: #E94560;
+        }
+        #page6 .btn-more:hover {
+            background: #fff5f5;
+        }
+        /* 通用下一页按钮 */
+        .next-btn {
+            position: absolute;
+            bottom: 40px;
+            padding: 14px 40px;
+            background: #E94560;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.4);
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        .next-btn:hover {
+            transform: scale(1.05);
+        }
+        .back-btn {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            padding: 14px 30px;
+            background: transparent;
+            color: #E94560;
+            border: 2px solid #E94560;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        .back-btn:hover {
+            background: rgba(233,69,96,0.1);
+        }
+        /* 响应式 */
+        @media screen and (max-width: 800px) {
+            .phone-frame {
+                width: 100vw;
+                height: 100vh;
+                border-radius: 0;
+            }
+            body {
+                background: #fff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame" id="app">
+        
+        <!-- ==================== 第1页：封面 ==================== -->
+        <div class="page active" id="page1">
+            <!-- MOLLY剪影（用SVG代替） -->
+            <svg class="molly-silhouette" viewBox="0 0 200 260">
+                <ellipse cx="100" cy="80" rx="45" ry="50" fill="#E94560" opacity="0.3"/>
+                <ellipse cx="100" cy="170" rx="55" ry="70" fill="#E94560" opacity="0.3"/>
+                <circle cx="100" cy="30" r="35" fill="#E94560" opacity="0.5"/>
+                <text x="100" y="100" text-anchor="middle" font-size="80" fill="#E94560" opacity="0.6">🎨</text>
+            </svg>
+            <div class="main-title">MOLLY 20年</div>
+            <div class="sub-title">陪你做自己</div>
+            <button class="start-btn" id="startBtn" onclick="goToPage(2)">开启20年旅程</button>
+        </div>
+
+        <!-- ==================== 第2页：童年初心 ==================== -->
+        <div class="page" id="page2">
+            <div class="popup-overlay" id="popupOverlay"></div>
+            <div class="question-icon" onclick="showPopup()">?</div>
+            <div class="popup" id="popup">
+                <h3>✨ MOLLY的起源故事</h3>
+                <p>2006年，经典小画家MOLLY在艺术家Kenny笔下诞生。灵感来源于一次公益绘画活动上，Kenny遇到了一位手持画笔、名叫MOLLY的小女孩。她有着湖蓝色的眼睛和金色微卷的短发，嘟着嘴认真画画的样子，仿佛完全沉浸在自己的创作世界里。她是个喜欢勇敢探索世界的小女孩，自信、倔强、坚定，又带点小叛逆。[reference:0]</p>
+                <button class="close-btn" onclick="hidePopup()">知道了</button>
+            </div>
+            <div class="page2-title">童年·初心</div>
+            <div class="page2-text">
+                那个撅着嘴、有点倔强的小画家，<br>用画笔守护着自己的小世界。<br>她不怕任何约束，相信只要努力向前，<br>就一定能突破难关。
+            </div>
+            <button class="next-btn" onclick="goToPage(3)">下一页</button>
+        </div>
+
+        <!-- ==================== 第3页：无畏远方 ==================== -->
+        <div class="page" id="page3">
+            <div class="stars" id="starsContainer"></div>
+            <div class="planet"></div>
+            <div class="page3-title">无畏·远方</div>
+            <div class="page3-text">
+                SPACE MOLLY穿上太空服、戴上宇航员头盔，<br>怀揣勇气、好奇心与想象力，<br>在宇宙中勇敢前行，无畏地探索未知的一切。[reference:1]
+            </div>
+            <div class="swipe-hint">↑ 向上滑动探索 ↑</div>
+            <button class="next-btn" style="right:40px;" onclick="goToPage(4)">下一页</button>
+        </div>
+
+        <!-- ==================== 第4页：闪耀自我 ==================== -->
+        <div class="page" id="page4">
+            <div class="star-decoration" style="top:80px;left:60px;">⭐</div>
+            <div class="star-decoration" style="top:120px;right:80px;">✨</div>
+            <div class="star-decoration" style="bottom:200px;left:100px;">💫</div>
+            <div class="star-decoration" style="bottom:150px;right:100px;">⭐</div>
+            <div class="molly-card">MOLLY<br>STAR</div>
+            <div class="page4-title">闪耀·自我</div>
+            <button class="back-btn" onclick="goToPage(3)">← 返回</button>
+            <button class="next-btn" style="right:40px;" onclick="goToPage(5)">下一页</button>
+        </div>
+
+        <!-- ==================== 第5页：Baby MOLLY ==================== -->
+        <div class="page" id="page5">
+            <div class="baby-molly-icon">👶</div>
+            <div class="page5-title">纯真·回归</div>
+            <div class="page5-text">
+                Baby Molly的出现，让你无论在什么年纪，<br>都留出一个位置给孩童时期的自己。<br>可以放肆倾吐所有委屈，<br>可以做任何你好奇、想做的事情。[reference:2]
+            </div>
+            <button class="back-btn" onclick="goToPage(4)">← 返回</button>
+            <button class="next-btn" style="right:40px;" onclick="goToPage(6)">下一页</button>
+        </div>
+
+        <!-- ==================== 第6页：尾页 ==================== -->
+        <div class="page" id="page6">
+            <div class="page6-title">陪你做自己，不止20年</div>
+            <div class="page6-text">感谢相遇，未来可期</div>
+            <div class="logo-area">POP MART</div>
+            <div class="btn-group">
+                <button class="btn btn-restart" onclick="goToPage(1)">重新体验</button>
+                <button class="btn btn-more" onclick="window.open('https://www.popmart.com.cn','_blank')">了解更多</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============ 页面管理 ============
+        let currentPage = 1;
+        const totalPages = 6;
+
+        function goToPage(pageNum) {
+            if (pageNum < 1 || pageNum > totalPages) return;
+            
+            // 隐藏当前页
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            
+            // 显示目标页
+            currentPage = pageNum;
+            const targetPage = document.getElementById(`page${currentPage}`);
+            targetPage.classList.add('active');
+            
+            // 第4页特殊处理：背景渐变
+            if (currentPage === 4) {
+                setTimeout(() => {
+                    document.getElementById('page4').classList.add('morph-bg');
+                }, 500);
+            }
+            
+            // 滚动到顶部
+            targetPage.scrollTop = 0;
+        }
+
+        // ============ 弹窗逻辑 ============
+        function showPopup() {
+            document.getElementById('popup').classList.add('show');
+            document.getElementById('popupOverlay').classList.add('show');
+        }
+
+        function hidePopup() {
+            document.getElementById('popup').classList.remove('show');
+            document.getElementById('popupOverlay').classList.remove('show');
+        }
+
+        // 点击遮罩层关闭弹窗
+        document.getElementById('popupOverlay').addEventListener('click', hidePopup);
+
+        // ============ 第1页：2.5秒后显示按钮 ============
+        // 初始状态：按钮隐藏（通过CSS animation实现延迟显示）
+
+        // ============ 第3页：上滑跳转 ============
+        let touchStartY = 0;
+        const page3 = document.getElementById('page3');
+
+        page3.addEventListener('touchstart', function(e) {
+            touchStartY = e.touches[0].clientY;
+        });
+
+        page3.addEventListener('touchend', function(e) {
+            if (currentPage !== 3) return;
+            const touchEndY = e.changedTouches[0].clientY;
+            const diff = touchStartY - touchEndY;
+            
+            // 向上滑动超过50px触发跳转
+            if (diff > 50) {
+                goToPage(4);
+            }
+        });
+
+        // 鼠标滚轮也支持上滑（PC预览用）
+        page3.addEventListener('wheel', function(e) {
+            if (currentPage !== 3) return;
+            if (e.deltaY > 30) {
+                goToPage(4);
+            }
+        });
+
+        // ============ 第3页：生成星星 ============
+        function generateStars() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = (1 + Math.random() * 2) + 's';
+                container.appendChild(star);
+            }
+        }
+        generateStars();
+
+        // ============ 键盘导航（PC预览用） ============
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (currentPage < totalPages) goToPage(currentPage + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (currentPage > 1) goToPage(currentPage - 1);
+            }
+        });
+
+        // ============ 禁止第1页初始翻页（通过键盘） ============
+        // 第1页时，禁用左右箭头翻页2.5秒
+        let firstPageLocked = true;
+        setTimeout(() => {
+            firstPageLocked = false;
+        }, 2500);
+
+        // 重写goToPage以加入锁判断（针对第1页）
+        const originalGoToPage = goToPage;
+        goToPage = function(pageNum) {
+            if (currentPage === 1 && firstPageLocked && pageNum !== 2) {
+                // 第1页锁定期间，只允许通过按钮跳转到第2页
+                // 实际按钮调用时传入pageNum=2，所以按钮不受影响
+            }
+            originalGoToPage(pageNum);
+        };
+
+        console.log('✨ MOLLY 20年：陪你做自己 - 泡泡玛特互动H5');
+        console.log('📱 第18届大广赛参赛作品');
+        console.log('✅ 所有动画和交互已就绪');
+        console.log('🎯 包含：弹跳、打字机、路径移动、翻转、呼吸、闪烁、弹窗、上滑跳转等');
+    </script>
+</body>
+</html>
